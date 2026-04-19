@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renato | Project Portfolio</title>
+<style>
+    :root {
+        --bg: #f6f1e8;
+        --panel: rgba(255, 251, 245, 0.74);
+        --panel-strong: #fffaf2;
+        --ink: #1f2520;
+        --muted: #5d665d;
+        --accent: #c45c2f;
+        --accent-deep: #8f3515;
+        --line: rgba(31, 37, 32, 0.1);
+        --shadow: 0 24px 70px rgba(61, 41, 27, 0.14);
+        --max-width: 1180px;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+        background:
+            radial-gradient(circle at top left, rgba(196, 92, 47, 0.2), transparent 28%),
+            radial-gradient(circle at 85% 15%, rgba(97, 140, 91, 0.18), transparent 18%),
+            linear-gradient(180deg, #f9f5ee 0%, #f3ede2 48%, #efe7da 100%);
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    img {
+        max-width: 100%;
+        display: block;
+    }
+
+    .shell {
+        width: min(var(--max-width), calc(100% - 2rem));
+        margin: 0 auto;
+    }
+
+    .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(18px);
+        background: rgba(246, 241, 232, 0.72);
+        border-bottom: 1px solid rgba(31, 37, 32, 0.08);
+    }
+
+    .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 0;
+    }
+
+    .brand {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+
+    .hero {
+        padding: 5rem 0 3rem;
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2rem;
+        align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .section-card,
+    .project,
+    .timeline-item,
+    .contact-card {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+    }
+
+    .hero-copy {
+        border-radius: 36px;
+        padding: 3rem;
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(196, 92, 47, 0.12);
+        color: var(--accent-deep);
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+        margin-top: 0;
+    }
+
+    h1 {
+        font-size: clamp(3rem, 7vw, 5.4rem);
+        line-height: 0.94;
+        margin: 1rem 0 1.25rem;
+        max-width: 10ch;
+    }
+
+    .lead {
+        font-size: 1.08rem;
+        line-height: 1.8;
+        color: var(--muted);
+        max-width: 58ch;
+    }
+
+    .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.9rem 1.3rem;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button.primary {
+        background: var(--accent);
+        color: #fff8f0;
+        box-shadow: 0 16px 30px rgba(196, 92, 47, 0.28);
+    }
+
+    .button.secondary {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.45);
+    }
+
+    .button:hover {
+        transform: translateY(-2px);
+    }
+
+    .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2.5rem;
+    }
+
+    .hero-meta div {
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .hero-meta strong {
+        display: block;
+        font-size: 1.4rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .hero-card {
+        border-radius: 36px;
+        padding: 1.2rem;
+        display: grid;
+        gap: 1rem;
+    }
+
+    .portrait {
+        min-height: 360px;
+        border-radius: 28px;
+        background:
+            linear-gradient(180deg, rgba(24, 31, 28, 0.1), rgba(24, 31, 28, 0.35)),
+            url("{% static 'improvements/df.jpg' %}") center/cover;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .portrait-note {
+        position: absolute;
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        padding: 1rem 1.1rem;
+        border-radius: 20px;
+        background: rgba(255, 250, 242, 0.82);
+        color: var(--ink);
+    }
+
+    .mini-panel {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mini-panel article {
+        padding: 1.2rem;
+        border-radius: 24px;
+        background: var(--panel-strong);
+        border: 1px solid rgba(31, 37, 32, 0.08);
+    }
+
+    section {
+        padding: 1.5rem 0 3rem;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 0.4rem;
+    }
+
+    .section-heading p {
+        color: var(--muted);
+        max-width: 60ch;
+        margin-bottom: 0;
+    }
+
+    .about-grid,
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .section-card,
+    .contact-card {
+        border-radius: 30px;
+        padding: 2rem;
+    }
+
+    .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: 1.5rem;
+    }
+
+    .skills span {
+        padding: 0.6rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(31, 37, 32, 0.06);
+        color: var(--muted);
+        font-size: 0.92rem;
+    }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.4rem;
+    }
+
+    .project {
+        border-radius: 30px;
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .project::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3));
+        pointer-events: none;
+    }
+
+    .project-tag {
+        display: inline-block;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(196, 92, 47, 0.12);
+        color: var(--accent-deep);
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .project p,
+    .timeline-item p,
+    .contact-card p,
+    .section-card p,
+    .mini-panel p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    .project footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 1.4rem;
+    }
+
+    .project footer span {
+        font-size: 0.82rem;
+        padding: 0.45rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(31, 37, 32, 0.07);
+    }
+
+    .timeline {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .timeline-item {
+        border-radius: 26px;
+        padding: 1.4rem 1.5rem;
+    }
+
+    .timeline-item strong,
+    .contact-card strong {
+        display: block;
+        margin-bottom: 0.4rem;
+    }
+
+    .contact-card {
+        min-height: 100%;
+    }
+
+    .contact-links {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1.2rem;
+    }
+
+    .contact-link {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.95rem 1rem;
+        border-radius: 18px;
+        background: rgba(31, 37, 32, 0.05);
+    }
+
+    .footer {
+        padding: 1rem 0 3rem;
+        color: var(--muted);
+        text-align: center;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        animation: rise 0.8s ease forwards;
+    }
+
+    .reveal:nth-child(2) {
+        animation-delay: 0.12s;
+    }
+
+    .reveal:nth-child(3) {
+        animation-delay: 0.24s;
+    }
+
+    @keyframes rise {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 980px) {
+        .hero-grid,
+        .about-grid,
+        .contact-grid,
+        .projects-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+            padding: 2.2rem;
+        }
+
+        .hero-meta {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .topbar-inner,
+        .section-heading {
+            align-items: start;
+            flex-direction: column;
+        }
+
+        .hero {
+            padding-top: 3rem;
+        }
+
+        .hero-copy,
+        .section-card,
+        .project,
+        .contact-card,
+        .timeline-item {
+            border-radius: 24px;
+        }
+
+        .mini-panel {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+    <div class="shell topbar-inner">
+        <a href="#home" class="brand">Renato Portfolio</a>
+        <nav class="nav">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="home">
+    <section class="hero">
+        <div class="shell hero-grid">
+            <div class="hero-copy reveal">
+                <span class="eyebrow">Developer • Designer • Builder</span>
+                <h1>Creating projects that feel clear, useful, and memorable.</h1>
+                <p class="lead">
+                    I am Renato, a developer focused on turning ideas into polished digital experiences.
+                    I enjoy building practical web applications, thoughtful interfaces, and portfolio-ready work that shows both creativity and technical growth.
+                </p>
+                <div class="cta-row">
+                    <a class="button primary" href="#projects">View Projects</a>
+                    <a class="button secondary" href="#contact">Let’s Work Together</a>
+                </div>
+                <div class="hero-meta">
+                    <div>
+                        <strong>12+</strong>
+                        <span>Practice builds and personal concepts</span>
+                    </div>
+                    <div>
+                        <strong>4</strong>
+                        <span>Main strengths across front-end and back-end</span>
+                    </div>
+                    <div>
+                        <strong>100%</strong>
+                        <span>Focused on learning, shipping, and improving</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="hero-card reveal">
+                <div class="portrait">
+                    <div class="portrait-note">
+                        <strong>Current Focus</strong>
+                        Building responsive Django projects with clean UI and strong fundamentals.
+                    </div>
+                </div>
+                <div class="mini-panel">
+                    <article>
+                        <strong>Primary Stack</strong>
+                        <p>Django, Python, HTML, CSS, and beginner-friendly full-stack workflows.</p>
+                    </article>
+                    <article>
+                        <strong>Working Style</strong>
+                        <p>Calm execution, fast iteration, and always learning by building real things.</p>
+                    </article>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="shell">
+            <div class="section-heading reveal">
+                <div>
+                    <h2>About Me</h2>
+                    <p>A portfolio should show more than screenshots. It should explain how you think, what you build, and where you are headed next.</p>
+                </div>
+            </div>
+            <div class="about-grid">
+                <article class="section-card reveal">
+                    <h3>My Approach</h3>
+                    <p>
+                        I like projects that solve clear problems and still look polished. My goal is to build work that feels easy to use,
+                        reads well on any screen, and shows steady growth as a developer.
+                    </p>
+                    <div class="skills">
+                        <span>Python</span>
+                        <span>Django</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Responsive Design</span>
+                        <span>UI Layout</span>
+                    </div>
+                </article>
+                <article class="section-card reveal">
+                    <h3>What I Bring</h3>
+                    <p>
+                        I combine technical practice with visual care. Whether I am making a landing page, a Django app,
+                        or a personal concept, I focus on clean structure, readable code, and a better user experience.
+                    </p>
+                    <p>
+                        This portfolio is designed as a flexible starting point, so you can later replace the sample text with your own projects, links, and achievements.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="shell">
+            <div class="section-heading reveal">
+                <div>
+                    <h2>Featured Projects</h2>
+                    <p>Sample portfolio cards you can update with your real work, GitHub repositories, or case studies.</p>
+                </div>
+            </div>
+            <div class="projects-grid">
+                <article class="project reveal">
+                    <span class="project-tag">Django Web App</span>
+                    <h3>Student Task Tracker</h3>
+                    <p>A productivity dashboard for organizing assignments, deadlines, and priorities with a simple user-friendly workflow.</p>
+                    <footer>
+                        <span>Django</span>
+                        <span>SQLite</span>
+                        <span>CRUD</span>
+                    </footer>
+                </article>
+                <article class="project reveal">
+                    <span class="project-tag">Portfolio Concept</span>
+                    <h3>Creative Personal Brand Site</h3>
+                    <p>A responsive one-page showcase focused on stronger storytelling, cleaner layout systems, and a more intentional visual style.</p>
+                    <footer>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Responsive UI</span>
+                    </footer>
+                </article>
+                <article class="project reveal">
+                    <span class="project-tag">Practice Build</span>
+                    <h3>Local Business Landing Page</h3>
+                    <p>A modern promotional site built to practice section flow, calls to action, trust signals, and mobile-friendly presentation.</p>
+                    <footer>
+                        <span>Layout Design</span>
+                        <span>Branding</span>
+                        <span>Accessibility</span>
+                    </footer>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="shell">
+            <div class="section-heading reveal">
+                <div>
+                    <h2>Experience & Growth</h2>
+                    <p>This section works well for school milestones, freelance work, internships, or self-taught progress.</p>
+                </div>
+            </div>
+            <div class="timeline">
+                <article class="timeline-item reveal">
+                    <strong>2026 • Django Portfolio Development</strong>
+                    <p>Designed and built a custom portfolio homepage inside Django, replacing starter content with a complete personal presentation.</p>
+                </article>
+                <article class="timeline-item reveal">
+                    <strong>2025 to 2026 • Web Development Practice</strong>
+                    <p>Worked on improving Python and front-end fundamentals through personal projects, page recreations, and hands-on experimentation.</p>
+                </article>
+                <article class="timeline-item reveal">
+                    <strong>Next Step • Real Project Publishing</strong>
+                    <p>Preparing to connect future projects with live demos, repository links, and stronger case-study writing for each build.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="shell contact-grid">
+            <article class="contact-card reveal">
+                <h2>Let’s Build Something</h2>
+                <p>If you want, this section can later link to your real email, GitHub, LinkedIn, or resume.</p>
+                <div class="contact-links">
+                    <a class="contact-link" href="mailto:renato@example.com">
+                        <span>Email</span>
+                        <strong>renato@example.com</strong>
+                    </a>
+                    <a class="contact-link" href="https://github.com/" target="_blank" rel="noreferrer">
+                        <span>GitHub</span>
+                        <strong>github.com/yourusername</strong>
+                    </a>
+                    <a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+                        <span>LinkedIn</span>
+                        <strong>linkedin.com/in/yourprofile</strong>
+                    </a>
+                </div>
+            </article>
+            <article class="contact-card reveal">
+                <h3>Quick Intro</h3>
+                <p>
+                    I’m building my portfolio one project at a time, with attention to both design and development.
+                    I enjoy creating pages that feel organized, inviting, and ready to grow into something bigger.
+                </p>
+                <p>
+                    Replace the sample project names and contact details here with your real information, and this page becomes a strong personal showcase.
+                </p>
+                <a class="button primary" href="#home">Back to Top</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="shell">
+        <p>Portfolio template for Renato, built with Django.</p>
+    </div>
+</footer>
+</body>
+</html>
